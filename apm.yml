@@ -1,6 +1,6 @@
 name: agent-guardrails
-version: 0.1.0
-description: Guardrails for coding agents - a secret and personal-data scanner, a pre-write hook, PR description and review skills, and a PR review chain reminder.
+version: 0.2.0
+description: Guardrails for coding agents - a secret and personal-data scanner, a pre-write secrets hook, PR description and review skills, and a PR review chain reminder.
 author: builds-by-bcbabe
 license: MIT
 includes: auto

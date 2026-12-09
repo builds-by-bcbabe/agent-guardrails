@@ -29,15 +29,18 @@ class Package(unittest.TestCase):
             self.assertRegex(head, r"description: .*[Uu]se when", d.name)
 
     def test_hook_json_is_valid_and_commands_exist(self):
-        files = list((APM / "hooks").glob("*.json"))
-        self.assertEqual(len(files), 1)
-        hooks = json.loads(files[0].read_text(encoding="utf-8"))["hooks"]
-        self.assertEqual(set(hooks), {"UserPromptSubmit", "PreToolUse"})
-        for entries in hooks.values():
-            for e in entries:
-                for h in e["hooks"]:
-                    script = h["command"].split()[-1]
-                    self.assertTrue((files[0].parent / script).exists(), script)
+        files = sorted((APM / "hooks").glob("*.json"))
+        self.assertEqual([f.name for f in files], ["pr-review-chain.json", "secrets-guard.json"])
+        events = set()
+        for f in files:
+            hooks = json.loads(f.read_text(encoding="utf-8"))["hooks"]
+            events |= set(hooks)
+            for entries in hooks.values():
+                for e in entries:
+                    for h in e["hooks"]:
+                        script = [w for w in h["command"].split() if w.endswith(".py")][0]
+                        self.assertTrue((f.parent / script).exists(), script)
+        self.assertEqual(events, {"UserPromptSubmit", "PreToolUse"})
 
     def test_chain_config_has_steps(self):
         cfg = json.loads((APM / "hooks" / "scripts" / "chain.json").read_text(encoding="utf-8"))
