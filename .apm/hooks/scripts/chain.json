@@ -1,0 +1,13 @@
+{
+  "title": "PR review chain",
+  "prompt_instruction": "PR mention detected in the user's message.\nIf they are asking to open, create, review, describe, update or merge a pull request, run the chain below now, in order, and report findings blockers first.\nDo not push, open or merge the PR without the user's approval.\nIf the mention is only informational (for example the status of an existing PR), do nothing and do not mention this hook.",
+  "steps": [
+    "Tests: run the project's test suite, plus end-to-end checks when the change touches UI or API behavior.",
+    "pr-description skill: write the description from the branch's commits and diff.",
+    "pr-review skill: correctness, security, test coverage, performance.",
+    "Multi-agent review (/code-review): skip for tiny doc-only changes and say so.",
+    "Independent critic pass: output-critic on the change, independent mode, with a code-change rubric.",
+    "Secret and personal-data scan of the changed files (skill-gate scan)."
+  ],
+  "note": "Steps 1-5 follow the original chain. Step 6 is an addition for personal repos."
+}
